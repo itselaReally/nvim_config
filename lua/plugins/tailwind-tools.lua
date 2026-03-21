@@ -1,30 +1,46 @@
 return {
-    "roobert/tailwindcss-colorizer-cmp.nvim",
-    {
-        "NvChad/nvim-colorizer.lua",
-        dependencies = { "nvim-treesitter/nvim-treesitter" },
-        opts = {},
-        config = function()
-            local nvchadcolorizer = require("colorizer")
-            local tailwindcolorizer = require("tailwindcss-colorizer-cmp")
-
-            nvchadcolorizer.setup({
-                user_default_options = {
-                    tailwind = true,
-                },
-                filetypes = { "html", "css", "javascript", "typescript", "jsx", "tsx", "vue", "svelte" },
-            })
-
-            tailwindcolorizer.setup({
-                color_square_width = 2,
-            })
-
-            vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
-                callback = function()
-                    vim.cmd("ColorizerAttachToBuffer")
-                end,
-            })
-
-        end,
-    },
+	{
+		"luckasRanarison/tailwind-tools.nvim",
+		name = "tailwind-tools",
+		build = ":UpdateRemotePlugins",
+		dependencies = {
+			"nvim-treesitter/nvim-treesitter",
+			"nvim-telescope/telescope.nvim",
+			"neovim/nvim-lspconfig",
+		},
+		ft = {
+			"html",
+			"css",
+			"scss",
+			"javascript",
+			"javascriptreact",
+			"typescript",
+			"typescriptreact",
+		},
+		opts = {
+			document_color = {
+				enabled = true,
+				kind = "inline", -- "inline" | "foreground" | "background"
+				inline_symbol = "󰝤 ",
+				debounce = 200,
+			},
+			conceal = {
+				enabled = false,
+				min_length = nil,
+				symbol = "󱏿",
+				highlight = {
+					fg = "#38BDF8",
+				},
+			},
+			cmp = {
+				highlight = "foreground", -- color en autocompletado
+			},
+		},
+		keys = {
+			{ "<leader>ts", "<cmd>TailwindSort<CR>", desc = "Tailwind: Sort classes" },
+			{ "<leader>tc", "<cmd>TailwindConcealToggle<CR>", desc = "Tailwind: Toggle conceal" },
+			{ "<leader>tn", "<cmd>TailwindNextClass<CR>", desc = "Tailwind: Next class" },
+			{ "<leader>tp", "<cmd>TailwindPrevClass<CR>", desc = "Tailwind: Prev class" },
+		},
+	},
 }

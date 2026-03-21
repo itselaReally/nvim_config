@@ -31,13 +31,12 @@ return {
 				"marksman",
 				"rust_analyzer",
 				"pyright",
-				"ts_ls", -- Cambiado de tsserver a ts_ls
-				"denols",
+				"ts_ls",
 				"jdtls",
-				"solidity_ls",
+				"solidity",
 				"clangd",
 				"asm_lsp",
-				"solargraph",
+				"ruby_lsp",
 				"gopls",
 			},
 		})
@@ -54,8 +53,8 @@ return {
 				"checkstyle", -- java linter
 				"clang-format", -- c/c++ formatter
 				"cpplint", -- c/c++ linter
-				"rubocop", -- ruby linter
 				"golangci-lint", -- go linter
+				"rubocop", -- Ruby formatter y linter
 			},
 		})
 	end,

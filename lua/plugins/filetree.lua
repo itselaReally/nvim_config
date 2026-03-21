@@ -68,12 +68,11 @@ return {
 				enable = false,
 			},
 		})
-		
+
 		-- Configurar el separador más grueso usando fillchars
-		vim.opt.fillchars:append({ vert = '█' })  -- Separador grueso
-		
+		vim.opt.fillchars:append({ vert = "█" }) -- Separador grueso
+
 		-- Keymaps básicos
 		vim.keymap.set("n", "<C-a>", ":NvimTreeToggle<CR>", { noremap = true, silent = true })
-		vim.keymap.set("n", "<leader>e", ":NvimTreeToggle<CR>", { noremap = true, silent = true })
 	end,
 }

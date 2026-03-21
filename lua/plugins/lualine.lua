@@ -1,86 +1,94 @@
 return {
 	"nvim-lualine/lualine.nvim",
-	dependencies = { "nvim-tree/nvim-web-devicons" },
+	dependencies = { "nvim-tree/nvim-web-devicons", "catppuccin/nvim" },
 	config = function()
 		local lualine = require("lualine")
-		local lazy_status = require("lazy.status") -- to configure lazy pending updates count
-		local colors = {
-			color0 = "#092236",
-			color1 = "#ff5874",
-			color2 = "#c3ccdc",
-			color3 = "#ff587460", -- Rojo menos transparente para el fondo
-			color6 = "#a1aab8",
-			color7 = "#3a7bd5",
-			color8 = "#ae81ff",
-		}
-		local my_lualine_theme = {
-			replace = {
-				a = { fg = colors.color0, bg = colors.color1, gui = "bold" },
-				b = { fg = colors.color2, bg = colors.color3 },
-			},
-			inactive = {
-				a = { fg = colors.color6, bg = colors.color3, gui = "bold" },
-				b = { fg = colors.color6, bg = colors.color3 },
-				c = { fg = colors.color6, bg = colors.color3 },
-			},
-			normal = {
-				a = { fg = colors.color0, bg = colors.color7, gui = "bold" },
-				b = { fg = colors.color2, bg = colors.color3 },
-				c = { fg = colors.color2, bg = colors.color3 },
-			},
-			visual = {
-				a = { fg = colors.color0, bg = colors.color8, gui = "bold" },
-				b = { fg = colors.color2, bg = colors.color3 },
-			},
-			insert = {
-				a = { fg = colors.color0, bg = "#eb6f92", gui = "bold" },
-				b = { fg = colors.color2, bg = colors.color3 },
-			},
-		}
+		local lazy_status = require("lazy.status")
+		local navic = require("nvim-navic")
 
-		local separators = {
-			right = "",
-		}
-		local mode = {
-			"mode",
-			fmt = function(str)
-				return " " .. str:sub(1, 1):upper() .. str:sub(2) .. " "
-			end,
-			separator = { right = separators.right },
-		}
-		local diff = {
-			"diff",
-			colored = true,
-			symbols = { added = " ", modified = " ", removed = " " }, -- changes diff symbols
-			-- cond = hide_in_width,
-		}
-		local filename = {
-			"filename",
-			file_status = true,
-			path = 1,
-            shorting_target = 40,
-		}
-		local branch = { "branch", icon = { "", color = { fg = "#A6D4DE" } }, "|" }
 		lualine.setup({
-			icons_enabled = true,
 			options = {
-				theme = my_lualine_theme,
-				component_separators = { left = "", right = "" },
+				theme = "catppuccin-mocha",
+				component_separators = { left = "│", right = "│" },
 				section_separators = { left = "", right = "" },
+				globalstatus = true,
 			},
 			sections = {
-				lualine_a = { mode },
-				lualine_b = { branch },
-				lualine_c = { diff, filename },
+				lualine_a = {
+					{
+						"mode",
+						fmt = function(str)
+							local icons = {
+								NORMAL = "󰋜",
+								INSERT = "󰏫",
+								VISUAL = "󰈈",
+								["V-LINE"] = "󰈈",
+								["V-BLOCK"] = "󰈈",
+								REPLACE = "󰏭",
+								COMMAND = "󰘳",
+								TERMINAL = "",
+							}
+							return (icons[str] or "󱐋") .. " " .. str
+						end,
+					},
+				},
+				lualine_b = {
+					{ "branch", icon = "" },
+					{ "diff", symbols = { added = " ", modified = " ", removed = " " } },
+				},
+				lualine_c = {
+					{
+						"filename",
+						path = 0,
+						file_status = true,
+						shorting_target = 40,
+						symbols = { modified = " ●", readonly = " 󰌾", unnamed = "untitled" },
+					},
+					{
+						"diagnostics",
+						sources = { "nvim_lsp" },
+						symbols = { error = " ", warn = " ", info = " ", hint = "󰌵 " },
+					},
+				},
 				lualine_x = {
 					{
 						lazy_status.updates,
 						cond = lazy_status.has_updates,
-						color = { fg = "#ff9e64" },
+						color = { fg = "#f9e2af" },
 					},
-					{ "encoding", separator = "", color = { fg = "#F0F8FF" } },
-					{ "fileformat", separator = "", color = { fg = "#F0F8FF" } },
-					{ "filetype", separator = "", color = { fg = "#F0F8FF" } },
+					{ "encoding", color = { fg = "#cdd6f4" } },
+					{ "fileformat", color = { fg = "#cdd6f4" } },
+					{ "filetype", colored = true },
+				},
+				lualine_y = { "progress" },
+				lualine_z = { "location" },
+			},
+			winbar = {
+				lualine_c = {
+					{
+						"filename",
+						path = 1,
+						symbols = { modified = " ●", readonly = " 󰌾" },
+						color = { fg = "#cdd6f4", gui = "bold" },
+					},
+					{
+						function()
+							return navic.get_location()
+						end,
+						cond = function()
+							return navic.is_available()
+						end,
+						color = { fg = "#6c7086", gui = "italic" },
+					},
+				},
+			},
+			inactive_winbar = {
+				lualine_c = {
+					{
+						"filename",
+						path = 1,
+						color = { fg = "#45475a", gui = "italic" },
+					},
 				},
 			},
 		})

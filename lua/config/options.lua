@@ -2,63 +2,115 @@
 -- vim.g.loaded_netrwPlugin = 0
 -- vim.cmd("let g:netrw_liststyle = 3")
 vim.cmd("let g:netrw_banner = 0 ")
+vim.opt.confirm = true
+vim.opt.spelllang = { "en_us" }
 
--- cursor
+-- CURSOR
 vim.opt.guicursor = "n-v-c:block-blinkwait700-blinkoff400-blinkon250,i-ci-ve:ver25-blinkwait700-blinkoff400-blinkon250"
-vim.opt.smoothscroll = false 
+vim.opt.smoothscroll = false
 vim.opt.cursorline = true
+vim.opt.timeoutlen = 300
+vim.opt.virtualedit = "block"
 
+vim.opt.laststatus = 3
 
+-- NÚMEROS
 vim.opt.nu = true
 vim.opt.relativenumber = true
 
+-- INDENTACIÓN
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = true
 vim.opt.autoindent = true
 vim.opt.smartindent = true
+
+-- LÍNEAS Y WRAPPING
 vim.opt.wrap = false
 
+-- ARCHIVOS Y BACKUPS
 vim.opt.swapfile = false
 vim.opt.backup = false
 vim.opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
 vim.opt.undofile = true
+vim.opt.fileencoding = "utf-8"
 
+-- BÚSQUEDA
 vim.opt.incsearch = true
 vim.opt.inccommand = "split"
-
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
+vim.opt.hlsearch = true
+vim.opt.grepprg = "rg --vimgrep"
+vim.opt.grepformat = "%f:%l:%c:%m"
 
+-- UI Y COLORES
 vim.opt.termguicolors = true
 vim.opt.background = "dark"
-
-vim.opt.scrolloff = 8
 vim.opt.signcolumn = "yes"
-vim.opt.colorcolumn = "71"
+vim.opt.pumheight = 10 -- NUEVO: altura del popup menu
+vim.opt.cmdheight = 1 -- NUEVO
+vim.opt.showmode = false -- NUEVO: no mostrar -- INSERT --
+vim.opt.conceallevel = 0 -- NUEVO: para ver `` en markdown
+vim.opt.showcmd = true
+vim.opt.showcmdloc = "statusline" -- o "last"
+vim.opt.pumblend = 10 -- transparencia popup menu
+vim.opt.winblend = 10 -- transparencia ventanas flotantes
+vim.opt.title = true -- título de ventana = nombre de archivo
+vim.opt.list = true -- mostrar caracteres invisibles
+vim.opt.listchars = { tab = "- ", trail = "·", nbsp = "␣" }
 
--- Enable folding ( setup in nvim-ufo )
-vim.o.foldenable = true -- Enable folding by default
-vim.o.foldmethod = "manual" -- Default fold method (change as needed)
-vim.o.foldlevel = 99 -- Open most folds by default
+-- SCROLLING
+vim.opt.scrolloff = 8
+vim.opt.sidescrolloff = 8 -- NUEVO: scroll horizontal
+
+-- FOLDING
+vim.o.foldenable = true
+vim.o.foldmethod = "manual"
+vim.o.foldlevel = 99
 vim.o.foldcolumn = "0"
 
--- backspace
+-- BACKSPACE
 vim.opt.backspace = { "start", "eol", "indent" }
 
---split windows
-vim.opt.splitright = true --split vertical window to the right
-vim.opt.splitbelow = true --split horizontal window to the bottom
+-- SPLIT WINDOWS
+vim.opt.splitright = true
+vim.opt.splitbelow = true
+vim.opt.fillchars = { eob = " " }
+vim.opt.equalalways = false -- no auto-igualar tamaño de splits
 
+-- MISC
 vim.opt.isfname:append("@-@")
 vim.opt.updatetime = 50
--- clipboard
-vim.opt.clipboard:append("unnamedplus") --use system clipboard as default
-vim.opt.hlsearch = true
-
--- for easy mouse resizing, just incase
+vim.opt.clipboard:append("unnamedplus")
 vim.opt.mouse = "a"
-
--- gets rid of line with white spaces
 vim.g.editorconfig = true
+
+-- Configuración específica para archivos ERB
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = { "eruby", "erb" },
+	callback = function()
+		-- Indentación
+		vim.opt_local.shiftwidth = 2
+		vim.opt_local.tabstop = 2
+		vim.opt_local.softtabstop = 2
+		vim.opt_local.expandtab = true
+		vim.opt_local.colorcolumn = "120"
+
+		-- Habilitar auto-pairs para ERB tags
+		vim.opt_local.matchpairs:append("<:>")
+	end,
+})
+
+-- Auto-detectar archivos .html.erb como eruby
+vim.filetype.add({
+	extension = {
+		erb = "eruby",
+	},
+	pattern = {
+		[".*%.html%.erb"] = "eruby",
+		[".*%.html%.haml"] = "haml",
+		[".*%.html%.slim"] = "slim",
+	},
+})

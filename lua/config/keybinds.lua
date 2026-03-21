@@ -2,7 +2,16 @@ local opts = { noremap = true, silent = true }
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
-vim.keymap.set("i", "ÑÑ", "\\", { desc = "Double ñ for backslash" })
+
+-- CARACTERES BÁSICOS (ajustados a tu preferencia)
+vim.keymap.set({ "i", "c" }, "<M-q>", "@", opts) -- Alt+2 → @ (estándar)
+-- Si prefieres Alt+Q (como tenías), cambia <M-2> por <M-q>
+
+-- BARRA INVERTIDA - Option+' (apóstrofe)
+vim.keymap.set({ "i", "c" }, "<M-'>", "\\", opts) -- Alt+' → \
+
+-- VIRGUILLA - Option+ñ
+vim.keymap.set({ "i", "c" }, "<M-ñ>", "~", opts) -- Alt+ñ → ~
 
 vim.keymap.set("n", "<leader>.", "<cmd>Dashboard<CR>", { desc = "Ir al Dashboard" })
 vim.keymap.set("n", "<leader>w", ":w<CR>", { desc = "Guardar archivo" })
@@ -83,6 +92,10 @@ vim.keymap.set("n", "<leader>sh", "<C-w>s", { desc = "Split window horizontally"
 vim.keymap.set("n", "<leader>se", "<C-w>=", { desc = "Make splits equal size" }) -- make split windows equal width & height
 -- close current split window
 vim.keymap.set("n", "<leader>sx", "<cmd>close<CR>", { desc = "Close current split" })
+vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Move to left split" })
+vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Move to below split" })
+vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Move to above split" })
+vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Move to right split" })
 
 -- Copy filepath to the clipboard
 vim.keymap.set("n", "<leader>fp", function()
@@ -100,3 +113,13 @@ vim.keymap.set("n", "<leader>lx", function()
 		underline = isLspDiagnosticsVisible,
 	})
 end, { desc = "Toggle LSP diagnostics" })
+
+-- Ruby-specific keybinds
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = { "ruby", "erb" },
+	callback = function()
+		vim.keymap.set("n", "<leader>rb", "<cmd>!ruby %<cr>", { buffer = true, desc = "Run Ruby file" })
+		vim.keymap.set("n", "<leader>rt", "<cmd>!rspec<cr>", { buffer = true, desc = "Run RSpec" })
+		vim.keymap.set("n", "<leader>rc", "<cmd>!rubocop -A %<cr>", { buffer = true, desc = "Rubocop auto-correct" })
+	end,
+})

@@ -1,0 +1,87 @@
+-- return {
+--   "yetone/avante.nvim",
+--   event = "VeryLazy",
+--   lazy = false,
+--   version = false, -- set this if you want to always pull the latest change
+--   opts = {
+--     -- Aquí configuras tu proveedor (claude, openai, etc.)
+--     provider = "claude", -- Recomendado: "claude" o "openai"
+--     claude = {
+--       endpoint = "https://api.anthropic.com",
+--       model = "claude-3-5-sonnet-20241022",
+--       temperature = 0,
+--       max_tokens = 4096,
+--     },
+--     -- Comportamiento de las ventanas
+--     behaviour = {
+--       auto_suggestions = false, -- Ponlo en true si quieres autocompletado tipo Ghost text
+--       auto_set_highlight_group = true,
+--       auto_set_keymaps = true,
+--       auto_apply_diff_after_generation = false,
+--       support_paste_from_clipboard = true,
+--     },
+--     mappings = {
+--       --- @class AvanteConflictMappings
+--       diff = {
+--         ours = "co",
+--         theirs = "ct",
+--         all_theirs = "ca",
+--         both = "cb",
+--         cursor = "cc",
+--         next = "]x",
+--         prev = "[x",
+--       },
+--       suggestion = {
+--         accept = "<M-l>",
+--         next = "<M-]",
+--         prev = "<M-[>",
+--         dismiss = "<C-]>",
+--       },
+--       jump = {
+--         next = "]]",
+--         prev = "[[",
+--       },
+--       submit = {
+--         normal = "<CR>",
+--         insert = "<C-s>",
+--       },
+--     },
+--     hints = { enabled = true },
+--     windows = {
+--       --- @type "right" | "left" | "top" | "bottom"
+--       position = "right", -- La ventana del chat se abre a la derecha
+--       wrap = true, -- Ajuste de línea en el chat
+--       width = 30, -- Ancho del sidebar
+--       sidebar_header = {
+--         align = "center", -- left, center, right for title
+--         rounded = true,
+--       },
+--     },
+--   },
+--   -- Dependencias necesarias para que funcione la interfaz visual y el manejo de archivos
+--   dependencies = {
+--     "stevearc/dressing.nvim",
+--     "nvim-lua/plenary.nvim",
+--     "MunifTanjim/nui.nvim",
+--     --- The below dependencies are optional,
+--     "hrsh7th/nvim-cmp", -- autocompletion for avante commands and mentions
+--     "nvim-tree/nvim-web-devicons", -- or echasnovski/mini.icons
+--     {
+--       -- Soporte para pegar imágenes en el chat
+--       "HakonHarnes/img-clip.nvim",
+--       event = "VeryLazy",
+--       opts = {
+--         default = {
+--           embed_image_as_base64 = false,
+--           prompt_for_file_name = false,
+--           drag_and_drop = {
+--             insert_mode = true,
+--           },
+--         },
+--       },
+--     },
+--   },
+--   -- Importante: compilar el plugin
+--   build = "make",
+-- }
+return {}

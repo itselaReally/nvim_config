@@ -1,10 +1,17 @@
 return {
-	"nvim-lua/plenary.nvim", --lua functions that many plugins use
-	"TovarishFin/vim-solidity", -- syntax highlighting for Solidity
-	"karb94/neoscroll.nvim", -- smooth scrolling without moving cursor
+	"nvim-lua/plenary.nvim", -- Librería base necesaria para muchos plugins
+	"TovarishFin/vim-solidity", -- Soporte sintaxis Solidity
+	"karb94/neoscroll.nvim", -- Scroll suave
 
+	-- Navegación entre Tmux y Nvim
 	{
 		"christoomey/vim-tmux-navigator",
+		cmd = {
+			"TmuxNavigateLeft",
+			"TmuxNavigateDown",
+			"TmuxNavigateUp",
+			"TmuxNavigateRight",
+		},
 		keys = {
 			{ "<C-h>", "<cmd>TmuxNavigateLeft<CR>", desc = "Tmux left" },
 			{ "<C-j>", "<cmd>TmuxNavigateDown<CR>", desc = "Tmux down" },
@@ -12,128 +19,90 @@ return {
 			{ "<C-l>", "<cmd>TmuxNavigateRight<CR>", desc = "Tmux right" },
 		},
 	},
-	--nvim-autopairs
-	{
-		"windwp/nvim-autopairs",
-		event = "InsertEnter",
-		config = function()
-			require("nvim-autopairs").setup({})
-		end,
-	},
 
-	--undotree
+	-- Árbol de deshacer (Undo history visual)
 	{
 		"mbbill/undotree",
 		keys = {
 			{ "<leader>u", vim.cmd.UndotreeToggle, desc = "Toggle Undotree" },
 		},
 	},
+
+	-- Resaltado de TODO, FIXME, HACK
 	{
 		"folke/todo-comments.nvim",
 		event = { "BufReadPre", "BufNewFile" },
 		dependencies = { "nvim-lua/plenary.nvim" },
-		opts = {}, -- usa configuración por defecto
-		keys = {
-			{
-				"]t",
-				function()
-					require("todo-comments").jump_next()
-				end,
-				desc = "Next todo comment",
-			},
-			{
-				"[t",
-				function()
-					require("todo-comments").jump_prev()
-				end,
-				desc = "Previous todo comment",
-			},
-		},
+		opts = {},
 	},
+
+	-- Lista de errores bonita (Trouble)
 	{
 		"folke/trouble.nvim",
-		dependencies = { "nvim-tree/nvim-web-devicons", "folke/todo-comments.nvim" },
+		dependencies = { "nvim-tree/nvim-web-devicons" },
 		cmd = "Trouble",
-		opts = { focus = true },
+		opts = {},
 		keys = {
-			{ "<leader>xw", "<cmd>Trouble diagnostics toggle<CR>", desc = "Workspace diagnostics" },
-			{ "<leader>xd", "<cmd>Trouble diagnostics toggle filter.buf=0<CR>", desc = "Document diagnostics" },
-			{ "<leader>xq", "<cmd>Trouble quickfix toggle<CR>", desc = "Quickfix list" },
-			{ "<leader>xl", "<cmd>Trouble loclist toggle<CR>", desc = "Location list" },
-			{ "<leader>xt", "<cmd>Trouble todo toggle<CR>", desc = "Todos in trouble" },
+			{ "<leader>xx", "<cmd>Trouble diagnostics toggle<CR>", desc = "Diagnostics (Trouble)" },
+			{ "<leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<CR>", desc = "Buffer Diagnostics (Trouble)" },
 		},
 	},
-	--folding
+
+	-- Plegado de código avanzado (Folds)
 	{
 		"kevinhwang91/nvim-ufo",
 		dependencies = { "kevinhwang91/promise-async" },
+		event = "BufReadPost",
 		config = function()
+			vim.o.foldcolumn = "0" -- Ocultar columna de fold para limpieza visual
+			vim.o.foldlevel = 99
+			vim.o.foldlevelstart = 99
+			vim.o.foldenable = true
+
 			require("ufo").setup({
 				provider_selector = function()
 					return { "treesitter", "indent" }
 				end,
-				open_fold_hl_timeout = 0,
 			})
-
-			-- Folding settings
-			vim.o.foldenable = true
-			vim.o.foldcolumn = "0"
-			vim.o.foldlevel = 99
-			vim.o.foldlevelstart = 99
-
-			-- Keymaps
-			vim.keymap.set("n", "zR", require("ufo").openAllFolds, { desc = "Open all folds" })
-			vim.keymap.set("n", "zM", require("ufo").closeAllFolds, { desc = "Close all folds" })
 		end,
 	},
+
+	-- Renderizado de Markdown en vivo
 	{
 		"ellisonleao/glow.nvim",
-		config = true,
 		cmd = "Glow",
+		config = true,
 	},
-	-- indent-blankline.lua
+
+	-- Líneas de indentación
 	{
 		"lukas-reineke/indent-blankline.nvim",
 		main = "ibl",
 		opts = {
-			indent = {
-				char = "│",
-				tab_char = "│",
-			},
-			scope = {
-				enabled = true,
-				show_start = true,
-				show_end = false,
+			indent = { char = "│" },
+			scope = { enabled = false }, -- Desactivado scope aquí para que no pelee con mini.indentscope o snacks
+		},
+	},
+
+	-- Colorizer (Colorea códigos hex #ff0000 y clases tailwind)
+	{
+		"NvChad/nvim-colorizer.lua",
+		event = { "BufReadPre", "BufNewFile" },
+		opts = {
+			filetypes = { "*" },
+			user_default_options = {
+				tailwind = true,
+				css = true,
+				names = false, -- Evita colorear palabras como "Blue" o "Red" en texto normal
+				mode = "background",
 			},
 		},
 	},
-	-- colorizer.lua
-	{
-		"norcalli/nvim-colorizer.lua",
-		config = function()
-			require("colorizer").setup({
-				"*", -- todas las extensiones
-				css = { rgb_fn = true },
-				html = { names = false },
-			})
-		end,
-	},
-	-- dressing.lua
+
+	-- UI mejorada para inputs y selects (si no usas Snacks para esto)
 	{
 		"stevearc/dressing.nvim",
 		event = "VeryLazy",
 		opts = {},
-	},
-	-- dropbar.lua
-	{
-		"Bekaboo/dropbar.nvim",
-		dependencies = { "nvim-telescope/telescope-fzf-native.nvim" },
-	},
-	-- twilight.lua
-	{
-		"folke/twilight.nvim",
-		opts = {
-			context = 10,
-		},
 	},
 }
