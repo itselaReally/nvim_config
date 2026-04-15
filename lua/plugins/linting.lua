@@ -16,8 +16,8 @@ return {
 			c = { "cpplint" },
 			cpp = { "cpplint" },
 			ruby = { "rubocop" },
-			eruby = { "erb_lint" }, -- Añadido erb_lint para archivos .html.erb
-			html = { "htmlhint" }, -- Para archivos HTML puros
+			eruby = { "erb_lint" },
+			html = { "htmlhint" },
 			go = { "golangcilint" },
 		}
 

@@ -109,11 +109,21 @@ return {
 		vim.lsp.config(
 			"clangd",
 			vim.tbl_deep_extend("force", base, {
-				cmd = { "clangd", "--background-index", "--clang-tidy" },
+				cmd = {
+					"clangd",
+					"--background-index",
+					"--clang-tidy",
+					"--header-insertion=iwyu",
+					"--completion-style=detailed",
+					-- "--function-arg-placeholders",
+				},
 				filetypes = { "c", "cpp", "objc", "objcpp" },
+				init_options = {
+					usePlaceholders = true,
+					completeUnimported = true,
+				},
 			})
 		)
-
 		vim.lsp.config(
 			"ruby_lsp",
 			vim.tbl_deep_extend("force", base, {

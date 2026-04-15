@@ -3,6 +3,9 @@ return {
 		"nvim-treesitter/nvim-treesitter",
 		event = { "BufReadPre", "BufNewFile" },
 		build = ":TSUpdate",
+		dependencies = {
+			"nvim-treesitter/nvim-treesitter-textobjects",
+		},
 		config = function()
 			local treesitter = require("nvim-treesitter.configs")
 			treesitter.setup({
@@ -23,9 +26,8 @@ return {
 					"cpp",
 					"ruby",
 					"go",
-					-- Parsers esenciales para .html.erb
-					"html", -- Indispensable para que funcione el autotag
-					"embedded_template", -- Maneja la mezcla de lenguajes (ERB, EJS)
+					"html",
+					"embedded_template",
 				},
 				incremental_selection = {
 					enable = true,
@@ -34,6 +36,18 @@ return {
 						node_incremental = "<C-space>",
 						scope_incremental = "<C-s>",
 						node_decremental = "<C-backspace>",
+					},
+				},
+				textobjects = {
+					select = {
+						enable = true,
+						lookahead = true,
+						keymaps = {
+							["af"] = "@function.outer",
+							["if"] = "@function.inner",
+							["ac"] = "@class.outer",
+							["ic"] = "@class.inner",
+						},
 					},
 				},
 			})
@@ -71,28 +85,5 @@ return {
 				filetypes = { "help", "dashboard", "neo-tree", "lazy" },
 			},
 		},
-	},
-
-	-- Treesitter Textobjects (Sin cambios)
-	{
-		"nvim-treesitter/nvim-treesitter-textobjects",
-		event = { "BufReadPre", "BufNewFile" },
-		dependencies = { "nvim-treesitter/nvim-treesitter" },
-		config = function()
-			require("nvim-treesitter.configs").setup({
-				textobjects = {
-					select = {
-						enable = true,
-						lookahead = true,
-						keymaps = {
-							["af"] = "@function.outer",
-							["if"] = "@function.inner",
-							["ac"] = "@class.outer",
-							["ic"] = "@class.inner",
-						},
-					},
-				},
-			})
-		end,
 	},
 }

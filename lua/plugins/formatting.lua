@@ -31,11 +31,7 @@ return {
 					-- args = { "--auto-correct-all", "--format", "simple", "--stdin", "$FILENAME" },
 				},
 			},
-			format_on_save = {
-				lsp_fallback = false,
-				async = false,
-				timeout_ms = 3000,
-			},
+			format_on_save = false,
 		})
 
 		vim.keymap.set({ "n", "v" }, "<leader>F", function()

@@ -9,7 +9,7 @@ vim.opt.spelllang = { "en_us" }
 vim.opt.guicursor = "n-v-c:block-blinkwait700-blinkoff400-blinkon250,i-ci-ve:ver25-blinkwait700-blinkoff400-blinkon250"
 vim.opt.smoothscroll = false
 vim.opt.cursorline = true
-vim.opt.timeoutlen = 300
+vim.opt.timeoutlen = 900
 vim.opt.virtualedit = "block"
 
 vim.opt.laststatus = 3

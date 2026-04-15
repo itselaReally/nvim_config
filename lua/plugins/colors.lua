@@ -2,8 +2,6 @@ local function enable_transparency()
 	local groups = {
 		"Normal",
 		"NormalNC",
-		"NormalFloat",
-		"FloatBorder",
 		"SignColumn",
 		"VertSplit",
 		"StatusLine",
@@ -14,18 +12,17 @@ local function enable_transparency()
 		vim.api.nvim_set_hl(0, group, { bg = "none" })
 	end
 end
-
 return {
 	{
-		"catppuccin/nvim",
-		name = "catppuccin",
+		"folke/tokyonight.nvim",
+		name = "tokyonight",
 		priority = 1000,
 		config = function()
-			require("catppuccin").setup({
-				flavour = "mocha",
-				transparent_background = true,
+			require("tokyonight").setup({
+				style = "night",
+				transparent = false,
 			})
-			vim.cmd.colorscheme("catppuccin")
+			vim.cmd.colorscheme("tokyonight")
 			enable_transparency()
 		end,
 	},
