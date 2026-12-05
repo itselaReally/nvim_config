@@ -43,18 +43,19 @@ return {
 
 		mason_tool_installer.setup({
 			ensure_installed = {
-				"prettier", -- prettier formatter
-				"stylua", -- lua formatter
-				"isort", -- python formatter
-				"pylint", -- python linter
-				"rustfmt", -- rust formatter
-				"solhint", -- solidity linter
-				"eslint_d", -- js linter
-				"checkstyle", -- java linter
-				"clang-format", -- c/c++ formatter
-				"cpplint", -- c/c++ linter
+				"prettier",      -- prettier formatter
+				"stylua",        -- lua formatter
+				"isort",         -- python formatter (opcional, ruff lo reemplaza)
+				"ruff",          -- linter y formatter para Python (nuevo)
+				"pylint",        -- python linter (opcional, ya no lo usarás)
+				"rustfmt",       -- rust formatter
+				"solhint",       -- solidity linter
+				"eslint_d",      -- js linter
+				"checkstyle",    -- java linter
+				"clang-format",  -- c/c++ formatter
+				"cpplint",       -- c/c++ linter
 				"golangci-lint", -- go linter
-				"rubocop", -- Ruby formatter y linter
+				"rubocop",       -- Ruby formatter y linter
 			},
 		})
 	end,

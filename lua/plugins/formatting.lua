@@ -12,7 +12,7 @@ return {
 				html = { "prettier" },
 				json = { "prettier" },
 				lua = { "stylua" },
-				python = { "black", "isort" },
+				python = { "ruff" },
 				rust = { "rustfmt" },
 				c = { "clang-format" },
 				cpp = { "clang-format" },

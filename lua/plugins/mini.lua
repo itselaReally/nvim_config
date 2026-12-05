@@ -18,9 +18,9 @@ return {
                 scroll = {
                     enable =false,  -- Solo queremos animar el cursor
                 },
-                resize = { enable = false },
-                open = { enable = false },
-                close = { enable = false },
+                resize = { enable = false},
+                open = { enable = true},
+                close = { enable = true},
             })
         end,
     },

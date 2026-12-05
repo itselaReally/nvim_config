@@ -1,29 +1,27 @@
--- Configuración minimalista para nvim-tree
+-- Configuración minimalista tipo VSCode con transparencia
 return {
 	"nvim-tree/nvim-tree.lua",
 	dependencies = { "nvim-tree/nvim-web-devicons" },
 	config = function()
 		require("nvim-tree").setup({
-			-- Desactivar netrw (explorador de archivos nativo de vim)
 			disable_netrw = true,
 			hijack_netrw = true,
-			-- Vista y apariencia
+
 			view = {
-				width = 30,
+				width = 24, -- Más pequeño que 30, estilo VSCode
 				side = "left",
 				number = false,
 				relativenumber = false,
-				-- Permitir redimensionamiento con el mouse
 				adaptive_size = false,
 				preserve_window_proportions = true,
 			},
-			-- Renderizado
+
 			renderer = {
 				highlight_git = false,
 				highlight_opened_files = "none",
 				root_folder_label = false,
 				indent_markers = {
-					enable = false,
+					enable = false, -- Sin líneas de indentación, más limpio
 				},
 				icons = {
 					show = {
@@ -36,8 +34,8 @@ return {
 						default = "",
 						symlink = "",
 						folder = {
-							arrow_closed = "▶",
-							arrow_open = "▼",
+							arrow_closed = "> ", -- Flecha más pequeña
+							arrow_open = "v ",
 							default = "📁",
 							open = "📂",
 							empty = "📁",
@@ -47,32 +45,35 @@ return {
 					},
 				},
 			},
-			-- Filtros
+
 			filters = {
 				dotfiles = false,
 				custom = { ".git", "node_modules", ".cache" },
 			},
-			-- Git
-			git = {
-				enable = false,
-			},
-			-- Acciones
+
+			git = { enable = false },
 			actions = {
 				open_file = {
 					quit_on_open = false,
 					resize_window = true,
 				},
 			},
-			-- Desactivar diagnósticos
-			diagnostics = {
-				enable = false,
-			},
+			diagnostics = { enable = false },
 		})
 
-		-- Configurar el separador más grueso usando fillchars
-		vim.opt.fillchars:append({ vert = "█" }) -- Separador grueso
+		-- Separador delgado (estilo VSCode)
+		vim.opt.fillchars:append({ vert = "│" })
 
-		-- Keymaps básicos
+		-- ========== TRANSPARENCIA ==========
+		-- Aplica fondo transparente al árbol y a la línea vertical
+		vim.api.nvim_set_hl(0, "NvimTreeNormal", { bg = "none" })
+		vim.api.nvim_set_hl(0, "NvimTreeNormalNC", { bg = "none" })
+		vim.api.nvim_set_hl(0, "NvimTreeWinSeparator", { bg = "none", fg = "#3B4252" }) -- color sutil
+
+		-- Opcional: haz también transparente el fondo de la ventana principal
+		-- vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+
+		-- Keymap para abrir/cerrar (Ctrl+a)
 		vim.keymap.set("n", "<C-a>", ":NvimTreeToggle<CR>", { noremap = true, silent = true })
 	end,
 }

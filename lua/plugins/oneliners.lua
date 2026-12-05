@@ -1,24 +1,7 @@
 return {
 	"nvim-lua/plenary.nvim", -- Librería base necesaria para muchos plugins
 	"TovarishFin/vim-solidity", -- Soporte sintaxis Solidity
-	"karb94/neoscroll.nvim", -- Scroll suave
-
 	-- Navegación entre Tmux y Nvim
-	{
-		"christoomey/vim-tmux-navigator",
-		cmd = {
-			"TmuxNavigateLeft",
-			"TmuxNavigateDown",
-			"TmuxNavigateUp",
-			"TmuxNavigateRight",
-		},
-		keys = {
-			{ "<C-h>", "<cmd>TmuxNavigateLeft<CR>", desc = "Tmux left" },
-			{ "<C-j>", "<cmd>TmuxNavigateDown<CR>", desc = "Tmux down" },
-			{ "<C-k>", "<cmd>TmuxNavigateUp<CR>", desc = "Tmux up" },
-			{ "<C-l>", "<cmd>TmuxNavigateRight<CR>", desc = "Tmux right" },
-		},
-	},
 
 	-- Árbol de deshacer (Undo history visual)
 	{
@@ -36,17 +19,6 @@ return {
 		opts = {},
 	},
 
-	-- Lista de errores bonita (Trouble)
-	{
-		"folke/trouble.nvim",
-		dependencies = { "nvim-tree/nvim-web-devicons" },
-		cmd = "Trouble",
-		opts = {},
-		keys = {
-			{ "<leader>xx", "<cmd>Trouble diagnostics toggle<CR>", desc = "Diagnostics (Trouble)" },
-			{ "<leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<CR>", desc = "Buffer Diagnostics (Trouble)" },
-		},
-	},
 
 	-- Plegado de código avanzado (Folds)
 	{

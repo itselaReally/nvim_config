@@ -10,7 +10,7 @@ return {
 			typescript = { "eslint_d" },
 			javascriptreact = { "eslint_d" },
 			typescriptreact = { "eslint_d" },
-			python = { "pylint" },
+			python = { "ruff" },
 			solidity = { "solhint" },
 			java = { "checkstyle" },
 			c = { "cpplint" },

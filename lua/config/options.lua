@@ -55,8 +55,8 @@ vim.opt.showmode = false -- NUEVO: no mostrar -- INSERT --
 vim.opt.conceallevel = 0 -- NUEVO: para ver `` en markdown
 vim.opt.showcmd = true
 vim.opt.showcmdloc = "statusline" -- o "last"
-vim.opt.pumblend = 10 -- transparencia popup menu
-vim.opt.winblend = 10 -- transparencia ventanas flotantes
+vim.opt.pumblend = 0
+vim.opt.winblend = 0
 vim.opt.title = true -- título de ventana = nombre de archivo
 vim.opt.list = true -- mostrar caracteres invisibles
 vim.opt.listchars = { tab = "- ", trail = "·", nbsp = "␣" }
@@ -82,7 +82,7 @@ vim.opt.equalalways = false -- no auto-igualar tamaño de splits
 
 -- MISC
 vim.opt.isfname:append("@-@")
-vim.opt.updatetime = 50
+vim.opt.updatetime = 500
 vim.opt.clipboard:append("unnamedplus")
 vim.opt.mouse = "a"
 vim.g.editorconfig = true
@@ -113,4 +113,21 @@ vim.filetype.add({
 		[".*%.html%.haml"] = "haml",
 		[".*%.html%.slim"] = "slim",
 	},
+})
+vim.diagnostic.config({
+    virtual_text = false,
+    virtual_lines = false,
+    float = {
+        border = "rounded",
+        source = true,  -- muestra de qué linter viene
+    },
+    signs = true,
+    underline = true,
+})
+
+-- Muestra automáticamente al quedarte quieta en una línea
+vim.api.nvim_create_autocmd("CursorHold", {
+    callback = function()
+        vim.diagnostic.open_float(nil, { focus = false })
+    end,
 })

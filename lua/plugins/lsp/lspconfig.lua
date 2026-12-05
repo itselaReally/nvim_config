@@ -150,10 +150,23 @@ return {
 			})
 		)
 
-		-- Servidores simples
-		for _, server in ipairs({ "html", "cssls", "tailwindcss", "marksman", "pyright" }) do
+		-- Servidores simples (sin pyright)
+		for _, server in ipairs({ "html", "cssls", "tailwindcss", "marksman" }) do
 			vim.lsp.config(server, base)
 		end
+
+		-- Configuración específica de pyright con soporte para venv
+		vim.lsp.config("pyright", vim.tbl_deep_extend("force", base, {
+			settings = {
+				python = {
+					analysis = {
+						venvPath = ".",   -- directorio donde está la carpeta 'venv'
+						venv = "venv",    -- nombre de tu entorno virtual
+						typeCheckingMode = "basic",
+					},
+				},
+			},
+		}))
 
 		if vim.fn.executable("asm-lsp") == 1 then
 			vim.lsp.config(
