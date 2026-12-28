@@ -35,7 +35,7 @@ return {
 			if not cmp_enabled then
 				return false
 			end
-			local buftype = vim.api.nvim_buf_get_option(0, "buftype")
+			local buftype = vim.bo[0].buftype
 			if buftype == "prompt" then
 				return false
 			end
@@ -107,7 +107,7 @@ return {
 				["<C-e>"] = cmp.mapping.abort(),
 				-- ❌ ELIMINADO: Mapeo inteligente de <CR>
 				-- ❌ ELIMINADO: <C-n> y <C-p>
-				["<F12>"] = cmp.mapping(function()
+				["<C-F12>"] = cmp.mapping(function()
 					vim.cmd("Zen")
 				end, { "i", "n" }),
 			}),
@@ -161,12 +161,6 @@ return {
     ]])
 
 		vim.keymap.set("n", "<leader>cz", ":Zen<CR>", { desc = "Alternar modo Zen (autocompletado)" })
-		vim.api.nvim_create_autocmd({ "User" }, {
-			pattern = "CmpStatusChange",
-			callback = function()
-				local status = cmp_enabled and "🟢 CMP" or "🔴 CMP"
-				vim.o.statusline = vim.o.statusline .. " " .. status
-			end,
-		})
+		-- Lualine es el único responsable de vim.o.statusline.
 	end,
 }

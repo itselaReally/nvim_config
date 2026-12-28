@@ -71,10 +71,4 @@ return {
 		},
 	},
 
-	-- UI mejorada para inputs y selects (si no usas Snacks para esto)
-	{
-		"stevearc/dressing.nvim",
-		event = "VeryLazy",
-		opts = {},
-	},
 }

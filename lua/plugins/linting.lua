@@ -4,7 +4,6 @@ return {
 	config = function()
 		local lint = require("lint")
 
-		-- Configurar linters por tipo de archivo
 		lint.linters_by_ft = {
 			javascript = { "eslint_d" },
 			typescript = { "eslint_d" },
@@ -21,17 +20,18 @@ return {
 			go = { "golangcilint" },
 		}
 
-		local lint_augroup = vim.api.nvim_create_augroup("lint", { clear = true })
-
-		vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
-			group = lint_augroup,
+		local lint_group = vim.api.nvim_create_augroup("UserLint", { clear = true })	
+		vim.api.nvim_create_autocmd({ "BufWritePost", "InsertLeave" }, {
+			group = lint_group,
 			callback = function()
-				lint.try_lint()
+				if vim.bo.buftype == "" and vim.api.nvim_buf_get_name(0) ~= "" then
+					lint.try_lint()
+				end
 			end,
 		})
 
 		vim.keymap.set("n", "<leader>l", function()
 			lint.try_lint()
-		end, { desc = "Trigger linting for current file" })
+		end, { desc = "Lint current file" })
 	end,
 }

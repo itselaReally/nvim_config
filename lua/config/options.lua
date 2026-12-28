@@ -9,7 +9,8 @@ vim.opt.spelllang = { "en_us" }
 vim.opt.guicursor = "n-v-c:block-blinkwait700-blinkoff400-blinkon250,i-ci-ve:ver25-blinkwait700-blinkoff400-blinkon250"
 vim.opt.smoothscroll = false
 vim.opt.cursorline = true
-vim.opt.timeoutlen = 900
+vim.opt.timeoutlen = 500
+vim.opt.ttimeoutlen = 50
 vim.opt.virtualedit = "block"
 
 vim.opt.laststatus = 3
@@ -32,7 +33,9 @@ vim.opt.wrap = false
 -- ARCHIVOS Y BACKUPS
 vim.opt.swapfile = false
 vim.opt.backup = false
-vim.opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
+local undodir = vim.fn.expand("~/.vim/undodir")
+vim.fn.mkdir(undodir, "p")
+vim.opt.undodir = undodir
 vim.opt.undofile = true
 vim.opt.fileencoding = "utf-8"
 
@@ -114,20 +117,5 @@ vim.filetype.add({
 		[".*%.html%.slim"] = "slim",
 	},
 })
-vim.diagnostic.config({
-    virtual_text = false,
-    virtual_lines = false,
-    float = {
-        border = "rounded",
-        source = true,  -- muestra de qué linter viene
-    },
-    signs = true,
-    underline = true,
-})
-
--- Muestra automáticamente al quedarte quieta en una línea
-vim.api.nvim_create_autocmd("CursorHold", {
-    callback = function()
-        vim.diagnostic.open_float(nil, { focus = false })
-    end,
-})
+-- Los diagnósticos se configuran en lua/plugins/lsp/lspconfig.lua.
+-- Evitamos definirlos aquí dos veces.

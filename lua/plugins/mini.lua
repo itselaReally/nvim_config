@@ -1,6 +1,5 @@
 return {
-    -- Mini Nvim
-    {"echasnovski/mini.nvim", version = false },
+    -- Mini modules are installed individually below.
     {
         'echasnovski/mini.animate',
         event = "VeryLazy",
@@ -27,6 +26,7 @@ return {
     -- Comments
     {
         'echasnovski/mini.comment',
+        event = { 'BufReadPre', 'BufNewFile' },
         version = false,
         dependencies = {
             "JoosepAlviste/nvim-ts-context-commentstring",
@@ -52,6 +52,7 @@ return {
     -- File explorer (this works properly with oil unlike nvim-tree)
     {
         'echasnovski/mini.files',
+        event = 'VeryLazy',
         config = function()
             local MiniFiles = require("mini.files")
             MiniFiles.setup({
@@ -140,6 +141,7 @@ return {
     -- Split & join
     {
         "echasnovski/mini.splitjoin",
+        event = { "BufReadPre", "BufNewFile" },
         config = function()
             local miniSplitJoin = require("mini.splitjoin")
             miniSplitJoin.setup({

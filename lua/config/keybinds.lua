@@ -42,8 +42,7 @@ vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]])
 -- ctrl c as escape cuz Im lazy to reach up to the esc key
 vim.keymap.set("i", "<C-c>", "<Esc>")
 vim.keymap.set("n", "<C-c>", ":nohl<CR>", { desc = "Clear search hl", silent = true })
--- format without prettier using the built in
-vim.keymap.set("n", "<leader>f", vim.lsp.buf.format)
+-- <leader>f belongs to conform.nvim; keep a single formatting entry point.
 
 -- Unmaps Q in normal mode
 vim.keymap.set("n", "Q", "<nop>")
@@ -63,7 +62,7 @@ vim.keymap.set(
 )
 
 -- Executes shell command from in here making file executable
-vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true, desc = "makes file executable" })
+vim.keymap.set("n", "<leader>xm", "<cmd>!chmod +x %<CR>", { silent = true, desc = "Make file executable" })
 vim.keymap.set("i", "<A-BS>", "<Esc>diwa", { noremap = true })
 
 -- Deactivate q for macros
@@ -108,18 +107,16 @@ end, { desc = "Copy file path to clipboard" })
 local isLspDiagnosticsVisible = true
 vim.keymap.set("n", "<leader>lx", function()
 	isLspDiagnosticsVisible = not isLspDiagnosticsVisible
-	vim.diagnostic.config({
-		virtual_text = isLspDiagnosticsVisible,
-		underline = isLspDiagnosticsVisible,
-	})
-end, { desc = "Toggle LSP diagnostics" })
+	vim.diagnostic.enable(isLspDiagnosticsVisible)
+	vim.notify(isLspDiagnosticsVisible and "Diagnostics enabled" or "Diagnostics disabled")
+end, { desc = "Toggle diagnostics" })
 
 -- Ruby-specific keybinds
 vim.api.nvim_create_autocmd("FileType", {
-	pattern = { "ruby", "erb" },
+	pattern = { "ruby", "erb", "eruby" },
 	callback = function()
 		vim.keymap.set("n", "<leader>rb", "<cmd>!ruby %<cr>", { buffer = true, desc = "Run Ruby file" })
 		vim.keymap.set("n", "<leader>rt", "<cmd>!rspec<cr>", { buffer = true, desc = "Run RSpec" })
-		vim.keymap.set("n", "<leader>rc", "<cmd>!rubocop -A %<cr>", { buffer = true, desc = "Rubocop auto-correct" })
+		vim.keymap.set("n", "<leader>rF", "<cmd>!rubocop -A %<cr>", { buffer = true, desc = "RuboCop auto-correct" })
 	end,
 })

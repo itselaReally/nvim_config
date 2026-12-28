@@ -2,10 +2,10 @@ return {
     {
         "akinsho/toggleterm.nvim",
         version = "*",
-        event = "VimEnter",
+        event = "VeryLazy",
         keys = {
             { "<leader>T", "<cmd>ToggleTerm<cr>", desc = "Toggle terminal" },
-            { "<Esc>",     "<cmd>ToggleTerm<cr>", mode = "t",              desc = "Close terminal" },
+            { "<Esc>", [[<C-\><C-n>]], mode = "t", desc = "Leave terminal input mode" },
         },
         config = function()
             require("toggleterm").setup({

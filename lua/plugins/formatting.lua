@@ -1,45 +1,51 @@
 return {
 	"stevearc/conform.nvim",
 	event = { "BufReadPre", "BufNewFile" },
-	config = function()
-		local conform = require("conform")
+	cmd = { "ConformInfo" },
 
-		conform.setup({
+	keys = {
+		{
+			"<leader>f",
+			function()
+				require("conform").format({
+					async = true,
+					lsp_format = "fallback",
+				})
+			end,
+			mode = { "n", "v" },
+			desc = "Format file or selection",
+		},
+	},
+	config = function()
+		require("conform").setup({
 			formatters_by_ft = {
 				javascript = { "prettier" },
+				javascriptreact = { "prettier" },
 				typescript = { "prettier" },
+				typescriptreact = { "prettier" },
 				css = { "prettier" },
+				scss = { "prettier" },
 				html = { "prettier" },
 				json = { "prettier" },
+				jsonc = { "prettier" },
+				yaml = { "prettier" },
+				markdown = { "prettier" },
 				lua = { "stylua" },
-				python = { "ruff" },
+				python = { "ruff_organize_imports", "ruff_format" },
 				rust = { "rustfmt" },
 				c = { "clang-format" },
 				cpp = { "clang-format" },
 				ruby = { "rubocop" },
-				eruby = { "htmlbeautifier", "erb_lint" },
-				go = { "gofmt", "goimports" },
+				eruby = { "htmlbeautifier" },
+				go = { "goimports", "gofmt" },
 			},
 			formatters = {
-				erb_lint = {
-					args = { "--autocorrect", "--stdin", "$FILENAME" },
-				},
 				rubocop = {
-					-- Agrega --stderr para enviar reportes a stderr y solo código a stdout
 					args = { "--auto-correct-all", "--stderr", "--stdin", "$FILENAME" },
-					-- Otra opción: usar --format simple para salida minimalista
-					-- args = { "--auto-correct-all", "--format", "simple", "--stdin", "$FILENAME" },
 				},
 			},
+			-- Se mantiene manual: guardar no modifica archivos inesperadamente.
 			format_on_save = false,
 		})
-
-		vim.keymap.set({ "n", "v" }, "<leader>F", function()
-			conform.format({
-				lsp_fallback = true,
-				async = false,
-				timeout_ms = 3000,
-			})
-		end, { desc = "Format file or range" })
 	end,
 }

@@ -8,6 +8,7 @@ return {
 	},
 	{
 		"saecki/crates.nvim",
+		ft = { "toml", "rust" },
 		tag = "stable",
 		config = function()
 			require("crates").setup()

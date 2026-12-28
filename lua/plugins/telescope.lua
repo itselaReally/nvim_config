@@ -1,6 +1,21 @@
 return {
 	"nvim-telescope/telescope.nvim",
 	branch = "master",
+	cmd = { "Telescope" },
+	keys = {
+		{ "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find files" },
+		{ "<leader>fg", "<cmd>Telescope live_grep<cr>", desc = "Live grep" },
+		{ "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "Find buffers" },
+		{ "<leader>fh", "<cmd>Telescope help_tags<cr>", desc = "Help tags" },
+		{ "<leader>fo", "<cmd>Telescope oldfiles<cr>", desc = "Recent files" },
+		{
+			"<leader>fw",
+			function()
+				require("telescope.builtin").grep_string({ search = vim.fn.expand("<cword>") })
+			end,
+			desc = "Find word under cursor",
+		},
+	},
 	dependencies = {
 		"nvim-lua/plenary.nvim",
 		{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
@@ -10,7 +25,7 @@ return {
 	config = function()
 		local telescope = require("telescope")
 		local actions = require("telescope.actions")
-		local builtin = require("telescope.builtin")
+
 		telescope.setup({
 			defaults = {
 				path_display = { "smart" },
@@ -45,21 +60,12 @@ return {
 				},
 			},
 			pickers = {
-				find_files = {
-					hidden = true,
-				},
+				find_files = { hidden = true },
 			},
 		})
-		telescope.load_extension("fzf")
-		telescope.load_extension("ui-select")
-		vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Find files" })
-		vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Live grep" })
-		vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Find buffers" })
-		vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Help tags" })
-		vim.keymap.set("n", "<leader>fo", builtin.oldfiles, { desc = "Recent files" })
-		vim.keymap.set("n", "<leader>pWs", function()
-			local word = vim.fn.expand("<cword>")
-			builtin.grep_string({ search = word })
-		end, { desc = "Find word under cursor" })
+
+		-- Opcionales: si la extensión nativa no compila, Telescope sigue funcionando.
+		pcall(telescope.load_extension, "fzf")
+		pcall(telescope.load_extension, "ui-select")
 	end,
 }

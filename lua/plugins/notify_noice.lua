@@ -12,9 +12,10 @@ return {
 			end,
 			background_colour = "#000000",
 		},
-		init = function()
-			-- Reemplaza vim.notify con el notificador bonito
-			vim.notify = require("notify")
+		config = function(_, opts)
+			local notify = require("notify")
+			notify.setup(opts)
+			vim.notify = notify
 		end,
 	},
 	{

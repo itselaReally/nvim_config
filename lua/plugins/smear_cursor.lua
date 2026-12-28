@@ -1,5 +1,6 @@
 return {
     "sphamba/smear-cursor.nvim",
+    event = "VeryLazy",
     config = function()
         require("smear_cursor").setup({
             stiffness = 0.8,

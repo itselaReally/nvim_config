@@ -1,7 +1,7 @@
 -- Edita tu configuración de auto-session en lua/plugins/session.lua
 return {
 	"rmagatti/auto-session",
-	lazy = false, -- Cambia esto de true a false
+	event = "VeryLazy",
 	config = function()
 		require("auto-session").setup({
 			auto_restore = false,

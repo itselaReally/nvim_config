@@ -5,7 +5,8 @@ return {
 	config = function()
 		require("nvim-tree").setup({
 			disable_netrw = true,
-			hijack_netrw = true,
+			hijack_netrw = false,
+			hijack_directories = { enable = false },
 
 			view = {
 				width = 24, -- Más pequeño que 30, estilo VSCode

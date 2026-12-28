@@ -4,8 +4,8 @@ return {
 	priority = 1000,
 	lazy = false,
 	opts = {
-		dashboard = { enabled = true },
-		notifier = { enabled = true },
+		dashboard = { enabled = false }, -- Usamos dashboard-nvim para la pantalla inicial.
+		notifier = { enabled = false }, -- Las notificaciones las administra nvim-notify.
 		input = { enabled = true },
 		lazygit = { enabled = true },
 		quickfile = { enabled = true },
@@ -47,14 +47,7 @@ return {
 			desc = "Lazygit",
 		},
 		{
-			"<leader>p",
-			function()
-				require("snacks").image.paste()
-			end,
-			desc = "Pegar imagen",
-		},
-		{
-			"<leader>x",
+			"<leader>xw",
 			function()
 				for _, win in ipairs(vim.api.nvim_list_wins()) do
 					if vim.api.nvim_win_is_valid(win) then
@@ -65,7 +58,7 @@ return {
 					end
 				end
 			end,
-			desc = "Cerrar ventanas flotantes",
+			desc = "Close floating windows",
 		},
 	},
 }
